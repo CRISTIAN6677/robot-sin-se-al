@@ -1,0 +1,5 @@
+Robot sin senal - proyecto para construir el APK en GitHub.
+1) Subi TODO el contenido de esta carpeta a un repositorio de GitHub (incluida la carpeta oculta .github).
+2) Entra en la pestana Actions, espera que termine "Build APK" (5 a 10 minutos).
+3) Entra en Releases (columna derecha del repositorio) y descarga app-debug.apk. Tambien esta en Actions > Artifacts.
+Si no se subio la carpeta .github: en GitHub usa Add file > Create new file, escribi el nombre .github/workflows/apk.yml y pega el contenido de ese archivo.
