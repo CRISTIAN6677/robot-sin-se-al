@@ -747,7 +747,7 @@ function activar(){activos={};for(const k in ITEMS)if(!ITEMS[k][4]&&inv[k]>0){in
  activos.cargas=(activos.escudo?1:0)+(activos.triple?3:0)+nv('coraza');guardar('sinsenal-inv',JSON.stringify(inv));tienda()}
 function escudo(o){if(!activos.cargas)return false;activos.cargas--;chispas(o.x,PISO-o.alt-o.h/2,'#5ff5e0',18);tono(220,.25);o.x=-999;return true}
 let cuenta=0;
-function pausar(){mantener=false;if(estado!=='juego'||pausa)return;guardarProg();pausa=true;abajo=false;document.getElementById('menuPausa').hidden=false}
+function pausar(){mantener=false;abajo=false;dedos.a.clear();dedos.r.clear();if(estado!=='juego'||pausa)return;guardarProg();pausa=true;abajo=false;document.getElementById('menuPausa').hidden=false}
 function cerrarPausa(){document.getElementById('menuPausa').hidden=true;actualizarPausa()}
 function reanudar(){cerrarPausa();cuenta=2.4}
 function irZonas(){cerrarPausa();abrir(false);monedas=[];polvo=[];zonaSel=n>=100?1:0;estado='menu'}
@@ -1556,11 +1556,22 @@ addEventListener('keydown',e=>{
  if(e.code==='ArrowDown'){e.preventDefault();abajo=true}});
 addEventListener('keyup',e=>{if(e.code==='ArrowDown')abajo=false;if(e.code==='Space'||e.code==='ArrowUp')mantener=false});
 const pistaEl=document.querySelector('.pista');
-pistaEl.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button'))return;const r=c.getBoundingClientRect();
- if(estado==='menu'){const px=CX+(e.clientX-r.left)/r.width*VW,py=VT+(e.clientY-r.top)/r.height*VH;if(py>VT+10&&py<275&&px>0&&px<600)elegir(px<300?0:1);return}
- if(e.pointerType==='touch'&&estado==='juego'&&e.clientX<innerWidth/2)abajo=true;else{saltar();mantener=estado==='juego'}});
-['pointerup','pointercancel','pointerleave'].forEach(ev=>pistaEl.addEventListener(ev,()=>{abajo=false;mantener=false}));
-addEventListener('blur',()=>{abajo=false;mantener=false});
+function toque(cx,cy,tactil){
+ if(estado==='menu'){const r=c.getBoundingClientRect(),px=CX+(cx-r.left)/r.width*VW,py=VT+(cy-r.top)/r.height*VH;if(py>VT+10&&py<275&&px>0&&px<600)elegir(px<300?0:1);return''}
+ if(tactil&&estado==='juego'&&cx<innerWidth/2){abajo=true;return'a'}
+ saltar();mantener=estado==='juego';return'r'}
+const dedos={a:new Set(),r:new Set()};
+function enBoton(e){return e.target.closest&&e.target.closest('button')}
+pistaEl.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||enBoton(e))return;toque(e.clientX,e.clientY,false)});
+['pointerup','pointercancel'].forEach(ev=>pistaEl.addEventListener(ev,e=>{if(e.pointerType==='touch')return;mantener=false}));
+pistaEl.addEventListener('touchstart',e=>{if(enBoton(e))return;e.preventDefault();
+ for(const t of e.changedTouches){const k=toque(t.clientX,t.clientY,true);if(k)dedos[k].add(t.identifier)}},{passive:false});
+function finTacto(e){if(enBoton(e))return;for(const t of e.changedTouches){dedos.a.delete(t.identifier);dedos.r.delete(t.identifier)}
+ abajo=dedos.a.size>0;mantener=dedos.r.size>0&&estado==='juego'}
+pistaEl.addEventListener('touchend',finTacto);pistaEl.addEventListener('touchcancel',finTacto);
+pistaEl.addEventListener('touchmove',e=>{if(!enBoton(e))e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('blur',()=>{abajo=false;mantener=false;dedos.a.clear();dedos.r.clear()});
 
 document.getElementById('abrir').onclick=e=>{e.target.blur();abrir(true)};
 document.getElementById('cerrar').onclick=e=>{e.target.blur();abrir(false)};
