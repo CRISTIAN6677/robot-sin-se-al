@@ -46,6 +46,7 @@ body.vert #girar{display:flex}
 #lista{display:block}.cuad{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:8px 0 14px}#lista h3{margin:14px 0 0;font-size:1.05rem}
 #pausar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:calc(env(safe-area-inset-right,0px) + 112px);width:44px;height:44px;padding:0;font-size:18px}
 #menuPausa{position:fixed;inset:0;z-index:4;overflow:auto;background:rgba(8,12,35,.78);display:flex;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 12px calc(16px + env(safe-area-inset-bottom,0px))}
+#revivir{position:fixed;inset:0;z-index:7;background:rgba(4,8,24,.86);display:flex;align-items:center;justify-content:center;padding:12px}#revivir[hidden]{display:none}#revivir .hoja{background:linear-gradient(180deg,#141d3e,#0c1330);color:#e8eeff;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:22px;text-align:center;max-width:420px}#revivir p{margin:8px 0 14px;opacity:.9}#revivir button{color:#e8eeff;border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:12px 18px;margin:4px}#revivir #revSi{background:linear-gradient(180deg,#2fd27a,#1a9e55);border-color:#2fd27a;font-weight:800}
 #menuPausa[hidden]{display:none}#menuPausa .hoja{margin:auto;text-align:center}
 #abrir,#pausar{background:rgba(8,12,35,.7);border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:12px}
 #modal{background:rgba(4,8,24,.9)}
@@ -121,6 +122,7 @@ textarea.codigo{grid-column:1/-1;width:100%;border-radius:12px;border:1px solid 
 <header class="cab"><div class="tit"><h2>⚙️ Ajustes</h2></div><div class="acc"><button id="cfgCerrar">✕ Cerrar</button></div></header>
 <div id="cfgLista"></div>
 </div></div>
+<div id="revivir" hidden><div class="hoja"><h2>¡Te quedaste sin vidas!</h2><p id="revTxt">Mirá un video corto y recuperá 5 vidas para seguir desde donde estabas.</p><div><button id="revSi">▶ Ver video · +5 vidas</button><button id="revNo">No, gracias</button></div></div></div>
 <div id="menuPausa" hidden><div class="hoja">
 <h2>Juego en pausa</h2>
 <div class="fila" style="justify-content:center"><button id="reanudar">▶ Reanudar</button><button id="pTienda">🛒 Tienda</button><button id="pZonas">🗺️ Elegir zona</button></div>
@@ -199,6 +201,11 @@ CORALÓN|CORALON|CORALÃO
 LEVIATÁN|LEVIATHAN|LEVIATÃ
 ALMIRANTE|ADMIRAL|
 Juego en pausa|Game paused|Jogo pausado
+¡Te quedaste sin vidas!|You ran out of lives!|Você ficou sem vidas!
+Mirá un video corto y recuperá 5 vidas para seguir desde donde estabas.|Watch a short video to get 5 lives back and continue where you were.|Assista a um vídeo curto e recupere 5 vidas para continuar de onde parou.
+▶ Ver video · +5 vidas|▶ Watch video · +5 lives|▶ Ver vídeo · +5 vidas
+No, gracias|No, thanks|Não, obrigado
+Ahora no hay video disponible. Probá de nuevo en un momento.|No video available right now. Try again in a moment.|Nenhum vídeo disponível agora. Tente de novo em instantes.
 Reanudar|Resume|Retomar
 Tienda|Shop|Loja
 Elegir zona|Choose zone|Escolher zona
@@ -793,7 +800,7 @@ function guardarProg(){guardar('sinsenal-est',JSON.stringify(est));guardar('sins
 let marOK=false,cpSup=0,cpMar=100,zonaSel=0,sacMenu=0;
 try{marOK=localStorage.getItem('sinsenal-marok')==='1'||base>=100;cpSup=+localStorage.getItem('sinsenal-sup')||(base<100?base:0);cpMar=+localStorage.getItem('sinsenal-mar')||(base>=100?base:100)}
 catch(e){marOK=base>=100;cpSup=base<100?base:0;cpMar=base>=100?base:100}
-let vidas=5,perdiste=false,idMon=0;
+let vidas=5,perdiste=false,idMon=0,revSave=null,revUsado=false,revT=0;
 try{vidas=+localStorage.getItem('sinsenal-vidas')||5}catch(e){}
 const AC=window.AudioContext||window.webkitAudioContext;
 function audio(){au=au||new AC();if(au.state==='suspended')au.resume();return au}
@@ -839,7 +846,7 @@ function extras(dt){
   monedas=monedas.filter(m=>!m.fuera&&m.a>-10);
   if(prevY>0&&y===0)chispas(78,PISO,'#cbd3e6',8);
   if(n>prevN){tono(660,.12);setTimeout(()=>tono(990,.2),110)}}
- else if(estado==='fin'&&prevEstado==='juego'){if(!gano){est.choques++;racha=0;registrarPartida();vib(180);vidas--;if(vidas<=0){perdiste=true;vidas=5;base=n>=100?100:0;if(base){cpMar=100;guardar('sinsenal-mar',100)}else{cpSup=0;guardar('sinsenal-sup',0)}guardar('sinsenal-nivel',base)}guardar('sinsenal-vidas',vidas);sacude=.35;tono(110,.4,'sawtooth');chispas(95,PISO-y-25,'#ffb04a',20)}}
+ else if(estado==='fin'&&prevEstado==='juego'){if(!gano){est.choques++;racha=0;registrarPartida();vib(180);vidas--;if(vidas<=0){revSave={n:n,ok:!revUsado};perdiste=true;vidas=5;base=n>=100?100:0;if(base){cpMar=100;guardar('sinsenal-mar',100)}else{cpSup=0;guardar('sinsenal-sup',0)}guardar('sinsenal-nivel',base)}guardar('sinsenal-vidas',vidas);if(perdiste)ofertaRevivir();sacude=.35;tono(110,.4,'sawtooth');chispas(95,PISO-y-25,'#ffb04a',20)}}
  if(estado==='juego'&&inv.estela)polvo.push({a:60,b:PISO-y-30+Math.random()*10,vx:-200,vy:-40,vida:.45,color:inv.estela==='arco'?'hsl('+(t*400%360)+',95%,60%)':Math.random()<.5?'#ff6a1f':'#ffc23a'});
  prevEstado=estado;prevY=y;prevN=n;sacude-=dt;
  for(const p of polvo){p.a+=p.vx*dt;p.b+=p.vy*dt;p.vy+=300*dt;p.vida-=dt}
@@ -951,11 +958,20 @@ function record(v){try{const k='sinsenal-progresivo';if(v===undefined)return +lo
 var mem=0;
 let mejor=record();
 function reset(){n=base;gano=false;perdiste=false;aviso=(n+1)%25===0?2:0;jefeT=0;jefeAtk=0;cuenta=0;racha=0;y=0;vy=0;obs=[];vel=NIVELES[n].v*DIF().v;pts=n*100;espera=.9;t=0}
+
+const revEl=document.getElementById('revivir'),AD_ID='ca-app-pub-3940256099942544/5224354917',AD_TEST=true;
+function admob(){try{return window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()&&window.Capacitor.Plugins.AdMob}catch(e){return null}}
+function ofertaRevivir(){if(!revSave||!revSave.ok||!admob())return;revT=performance.now();setTimeout(()=>{if(estado==='fin'&&perdiste&&revSave){document.getElementById('revTxt').textContent=tr('Mirá un video corto y recuperá 5 vidas para seguir desde donde estabas.');revEl.hidden=false}},900)}
+function revivir(){const A=admob(),b=document.getElementById('revSi');if(!A)return;b.disabled=true;let dado=false;
+ const dar=()=>{if(dado||!revSave)return;dado=true;const k=revSave.n;vidas=5;perdiste=false;revUsado=true;base=k;if(k<100){cpSup=k;guardar('sinsenal-sup',k)}else{cpMar=k;guardar('sinsenal-mar',k)}guardar('sinsenal-nivel',k);guardar('sinsenal-vidas',5);revSave=null;revEl.hidden=true;finEn=performance.now()-400};
+ Promise.resolve().then(()=>A.addListener('onRewardedVideoAdReward',dar)).then(()=>A.prepareRewardVideoAd({adId:AD_ID,isTesting:AD_TEST})).then(()=>A.showRewardVideoAd()).then(()=>{b.disabled=false}).catch(()=>{b.disabled=false;document.getElementById('revTxt').textContent=tr('Ahora no hay video disponible. Probá de nuevo en un momento.')})}
+document.getElementById('revSi').onclick=e=>{e.target.blur();revivir()};
+document.getElementById('revNo').onclick=e=>{e.target.blur();revEl.hidden=true;revUsado=false;revSave=null};
 function saltar(){
- if(pausa||cuenta>0)return;
+ if(pausa||cuenta>0||!revEl.hidden)return;
  if(estado==='menu'){elegir(zonaSel);return}
  if(estado==='intro'){if(introT<6.4){introT=6.4;return}estado='menu';zonaSel=0;tono(520,.1);return}
- if(estado!=='juego'){if(performance.now()-finEn<500)return;reset();estado='juego';return}
+ if(estado!=='juego'){if(performance.now()-finEn<500)return;if(perdiste)revUsado=false;revSave=null;reset();estado='juego';return}
  if(y===0){vy=640*(1+.05*nv('salto'));giroA0=0;giroT=6.2832;giroV0=vy;sonidoSalto(false);contarSalto()}else if(activos.dsalto&&!usado){const ag=anguloGiro();giroA0=ag;giroT=(Math.ceil(ag/6.2832-1e-6)+1)*6.2832;vy=560;giroV0=560;usado=true;sonidoSalto(true);contarSalto()}}
 function paso(dt){
  if(NIVELES[n+1]&&pts>=NIVELES[n+1].desde){const jk=(n+1)%25===0?(n+1)/25-1:-1;n++;aviso=2;base=n;guardar('sinsenal-nivel',n);if(jk>=0)derrotaJefe(jk);if((n+1)%25===0)jefeT=0;est.maxN=Math.max(est.maxN,n);prog('nivel',n+1,true);
