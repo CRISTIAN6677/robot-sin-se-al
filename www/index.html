@@ -393,7 +393,7 @@ const CAPS=[520,700,900,1150,1700];
 try{if(localStorage.getItem('sinsenal-cal-v')!=='4'){localStorage.setItem('sinsenal-cal-v','4');localStorage.setItem('sinsenal-cal','auto')}modoCal=localStorage.getItem('sinsenal-cal')||'auto'}catch(e){}
 let modoSalto='ninja';
 try{if(localStorage.getItem('sinsenal-salto-v')!=='2'){localStorage.setItem('sinsenal-salto-v','2');localStorage.setItem('sinsenal-salto','ninja')}modoSalto=localStorage.getItem('sinsenal-salto')||'ninja'}catch(e){}
-let pedirPausa=false,VW=600,VH=300,CX=0,VT=0,RX=600,SL=0,SR=0,cssW=640,cssH=320,vert=false;
+let mantener=false,pedirPausa=false,VW=600,VH=300,CX=0,VT=0,RX=600,SL=0,SR=0,cssW=640,cssH=320,vert=false;
 function efx(){FX=modoCal==='ahorro'?0:modoCal==='auto'?niv:4}
 function resize(){
  const iw=Math.max(1,window.innerWidth||document.documentElement.clientWidth),ih=Math.max(1,window.innerHeight||document.documentElement.clientHeight);
@@ -747,7 +747,7 @@ function activar(){activos={};for(const k in ITEMS)if(!ITEMS[k][4]&&inv[k]>0){in
  activos.cargas=(activos.escudo?1:0)+(activos.triple?3:0)+nv('coraza');guardar('sinsenal-inv',JSON.stringify(inv));tienda()}
 function escudo(o){if(!activos.cargas)return false;activos.cargas--;chispas(o.x,PISO-o.alt-o.h/2,'#5ff5e0',18);tono(220,.25);o.x=-999;return true}
 let cuenta=0;
-function pausar(){if(estado!=='juego'||pausa)return;guardarProg();pausa=true;abajo=false;document.getElementById('menuPausa').hidden=false}
+function pausar(){mantener=false;if(estado!=='juego'||pausa)return;guardarProg();pausa=true;abajo=false;document.getElementById('menuPausa').hidden=false}
 function cerrarPausa(){document.getElementById('menuPausa').hidden=true;actualizarPausa()}
 function reanudar(){cerrarPausa();cuenta=2.4}
 function irZonas(){cerrarPausa();abrir(false);monedas=[];polvo=[];zonaSel=n>=100?1:0;estado='menu'}
@@ -1542,7 +1542,7 @@ function bucle(ahora){
  const k=activos.lento&&estado==='juego'?.75:1;
  if(!pausa){sc+=vel*dt;if(estado==='intro'){introT+=dt;t+=dt;vel=140}
  if(estado==='menu'){t+=dt;vel=100;sacMenu-=dt}
- if(y===0)usado=false;if(cuenta>0&&estado==='juego')cuenta-=dt;else{if(estado==='juego')paso(dt*k);extras(dt*k)}}
+ if(y===0)usado=false;if(mantener&&estado==='juego'&&y===0&&cuenta<=0)saltar();if(cuenta>0&&estado==='juego')cuenta-=dt;else{if(estado==='juego')paso(dt*k);extras(dt*k)}}
  {const e=c.width/VW;x.setTransform(e,0,0,e,-CX*e,-VT*e)}x.save();if(sacude>0)x.translate(Math.random()*10-5,Math.random()*10-5);
  musica();
  if(estado!==visEst){visEst=estado;const a=(estado==='intro'||estado==='menu')?'hidden':'visible',b=estado==='juego'?'visible':'hidden';abrirBtn.style.visibility=a;pausarBtn.style.visibility=b}
@@ -1552,15 +1552,15 @@ addEventListener('keydown',e=>{
  if(pausa){if(e.code==='Escape'||e.code==='KeyP'){if(!document.getElementById('cfg').hidden)abrirCfg(false);else if(!document.getElementById('modal').hidden)abrir(false);else reanudar()}return}
  if(e.code==='KeyP'||e.code==='Escape'){pausar();return}
  if(estado==='menu'&&(e.code==='ArrowLeft'||e.code==='ArrowRight')){zonaSel=e.code==='ArrowLeft'?0:1;e.preventDefault();return}
- if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(!e.repeat)saltar()}
+ if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(!e.repeat){saltar();mantener=estado==='juego'}}
  if(e.code==='ArrowDown'){e.preventDefault();abajo=true}});
-addEventListener('keyup',e=>{if(e.code==='ArrowDown')abajo=false});
+addEventListener('keyup',e=>{if(e.code==='ArrowDown')abajo=false;if(e.code==='Space'||e.code==='ArrowUp')mantener=false});
 const pistaEl=document.querySelector('.pista');
 pistaEl.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('button'))return;const r=c.getBoundingClientRect();
  if(estado==='menu'){const px=CX+(e.clientX-r.left)/r.width*VW,py=VT+(e.clientY-r.top)/r.height*VH;if(py>VT+10&&py<275&&px>0&&px<600)elegir(px<300?0:1);return}
- if(e.pointerType==='touch'&&estado==='juego'&&e.clientX<innerWidth/2)abajo=true;else saltar()});
-['pointerup','pointercancel','pointerleave'].forEach(ev=>pistaEl.addEventListener(ev,()=>abajo=false));
-addEventListener('blur',()=>abajo=false);
+ if(e.pointerType==='touch'&&estado==='juego'&&e.clientX<innerWidth/2)abajo=true;else{saltar();mantener=estado==='juego'}});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>pistaEl.addEventListener(ev,()=>{abajo=false;mantener=false}));
+addEventListener('blur',()=>{abajo=false;mantener=false});
 
 document.getElementById('abrir').onclick=e=>{e.target.blur();abrir(true)};
 document.getElementById('cerrar').onclick=e=>{e.target.blur();abrir(false)};
