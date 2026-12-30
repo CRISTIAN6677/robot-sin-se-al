@@ -6,9 +6,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Robot sin señal">
+<meta name="apple-mobile-web-app-title" content="Kage Run">
 <meta name="theme-color" content="#060a1c">
-<title>Sin señal: corré, robot</title>
+<title>Kage Run</title>
 <meta name="claude:search" content="Juego de carrera infinita en el que un robotito salta obstáculos como rocas, conos y barriles y esquiva drones y pájaros. La dificultad sube a medida que se juega y guarda el récord. Se juega con teclado o tocando la pantalla.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -351,7 +351,7 @@ Llegá al|Reach|Chegue ao
 Llegué al|I reached|Cheguei ao
 con un récord de|with a best of|com recorde de
 puntos en|points in|pontos em
-Robot sin señal|Robot No Signal|Robô Sem Sinal
+Kage Run|Kage Run|Kage Run
 Primer salto|First jump|Primeiro pulo
 Saltá por primera vez|Jump for the first time|Pule pela primeira vez
 Cazamonedas|Coin hunter|Caçador de moedas
@@ -407,7 +407,7 @@ function trDom(root){
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let nd;
  while(nd=w.nextNode()){if(nd.__es===undefined)nd.__es=nd.nodeValue;const t=tr(nd.__es);if(nd.nodeValue!==t)nd.nodeValue=t}
  root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{for(const a of ['placeholder','aria-label','title'])if(el.hasAttribute(a)){const k='__es_'+a;if(el[k]===undefined)el[k]=el.getAttribute(a);el.setAttribute(a,tr(el[k]))}})}
-function setLang(k){lang=k;guardar('sinsenal-lang',k);document.documentElement.lang=k;document.title=tr('Robot sin señal');trDom(document.body);tienda();if(!document.getElementById('cfg').hidden)cfgRender()}
+function setLang(k){lang=k;guardar('sinsenal-lang',k);document.documentElement.lang=k;document.title='Kage Run';trDom(document.body);tienda();if(!document.getElementById('cfg').hidden)cfgRender()}
 let fxA=3,probando=false,acum=0,cuadros=0,modoCal='auto',niv=4,subeOk=0,fallos=0,bloqSube=false,FX=2;
 const TIERS=[[760,0],[900,0],[1050,1],[1250,2],[1250,3],[1600,3]];
 try{if(localStorage.getItem('sinsenal-cal-v')!=='4'){localStorage.setItem('sinsenal-cal-v','4');localStorage.setItem('sinsenal-cal','auto')}modoCal=localStorage.getItem('sinsenal-cal')||'auto'}catch(e){}
@@ -724,7 +724,7 @@ function tabsExtra(seccion){
  dv.innerHTML=tops.length?tops.map((q,i)=>'<div><b>'+(i+1)+'.</b><span>'+q.p+' pts</span><small>Nivel '+q.n+' · '+q.f+'</small></div>').join(''):'<small>Todavía no hay partidas guardadas.</small>';g.append(dv);
  g=seccion('Compartir y guardar');
  const ta=document.createElement('textarea');ta.className='codigo';ta.rows=3;ta.placeholder='Acá aparece tu código de guardado. Para importar, pegalo acá.';
- carta(g,'📤','Compartir puntaje','Tu récord con tus amigos','Compartir',false,false,()=>{const tx=tr('Llegué al nivel '+(est.maxN+1)+' con un récord de '+mejor+' puntos en Robot sin señal 🥷');if(navigator.share)navigator.share({text:tx}).catch(()=>{});else ta.value=tx});
+ carta(g,'📤','Compartir puntaje','Tu récord con tus amigos','Compartir',false,false,()=>{const tx=tr('Llegué al nivel '+(est.maxN+1)+' con un récord de '+mejor+' puntos en Kage Run 🥷');if(navigator.share)navigator.share({text:tx}).catch(()=>{});else ta.value=tx});
  carta(g,'💾','Código de guardado','Copia de seguridad','Exportar',false,false,()=>{guardarTodo();guardarProg();ta.value=exportar();ta.select();if(navigator.clipboard)navigator.clipboard.writeText(ta.value).catch(()=>{})});
  carta(g,'📥','Importar código','Restaura tu progreso','Importar',false,false,()=>{if(!importar(ta.value))ta.value='Código inválido'});
  g.append(ta)}
@@ -1587,8 +1587,8 @@ function dibujarIntro(){
  x.textAlign='center';
  if(a>0){
   x.globalAlpha=a;caja(90,44,420,176,16,'rgba(8,12,35,.6)');
-  luz('#5ff5e0',18);x.fillStyle='#fff';x.font='800 '+Math.round(40+(1-a)*14)+'px system-ui';x.fillText('ROBOT',300,96);
-  x.fillStyle='#5ff5e0';x.font='800 34px system-ui';x.fillText('SIN SEÑAL',300,138);luz('transparent',0);
+  luz('#5ff5e0',18);x.fillStyle='#fff';x.font='800 '+Math.round(40+(1-a)*14)+'px system-ui';x.fillText('KAGE',300,96);
+  x.fillStyle='#5ff5e0';x.font='800 34px system-ui';x.fillText('RUN',300,138);luz('transparent',0);
   x.globalAlpha=1}
  const L1='Se quedó sin internet...',L2='pero nunca sin ganas de correr.';
  x.fillStyle='#e8eeff';x.font='600 15px system-ui';
