@@ -21,6 +21,7 @@ jobs:
       - name: Crear proyecto Android
         run: |
           npx cap add android
+          npx @capacitor/assets generate --android --iconBackgroundColor '#0b1330' --splashBackgroundColor '#0b1330'
           sed -i 's/<activity/<activity android:screenOrientation="landscape"/' android/app/src/main/AndroidManifest.xml
           npx cap sync android
       - name: Construir APK
