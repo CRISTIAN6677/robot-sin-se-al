@@ -50,6 +50,7 @@ body.vert #girar{display:flex}
 #nombreM{position:fixed;inset:0;z-index:8;background:rgba(4,8,24,.9);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px}#nombreM[hidden]{display:none}#nombreM .hoja{background:linear-gradient(180deg,#141d3e,#0c1330);color:#e8eeff;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 18px;text-align:center;width:min(420px,100%);margin-top:4vh}#nombreM h2{margin:0 0 2px}#nombreM p{margin:0 0 10px;opacity:.85}#nombreM .fila{display:flex;gap:8px}#nombreM input{flex:1;min-width:0;font:700 1.1rem system-ui;padding:11px 12px;border-radius:12px;border:2px solid rgba(255,255,255,.3);background:#0a1030;color:#fff;text-align:center}#nombreM input:focus{outline:none;border-color:#5ff5e0}#nombreM button{color:#06281f;background:linear-gradient(180deg,#5ff5e0,#27c9b4);border:0;border-radius:12px;padding:11px 18px;font-weight:800}
 #avatarM{position:fixed;inset:0;z-index:9;background:rgba(4,8,24,.92);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}#avatarM[hidden]{display:none}#avatarM .hoja{background:linear-gradient(180deg,#141d3e,#0c1330);color:#e8eeff;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:12px 16px;text-align:center;width:min(520px,100%);margin-top:2vh}#avatarM h2{margin:0 0 8px;font-size:1.1rem}#avGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}#avGrid button{-webkit-appearance:none;appearance:none;outline:none;padding:0;border:3px solid transparent;box-shadow:none;border-radius:50%;background:none;aspect-ratio:1;overflow:hidden}#avGrid button.sel{border-color:#ffd83d;box-shadow:0 0 14px rgba(255,216,61,.5)}#avGrid canvas,#avGrid img{width:100%;height:100%;display:block;object-fit:cover}#avatarM .fila{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#avatarM .fila button,.pbtns button{color:#e8eeff;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.82rem}#avatarM .fila button.pri,.pbtns button.pri{background:linear-gradient(180deg,#5ff5e0,#27c9b4);color:#06281f;border:0}
 .perfil{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,rgba(95,245,224,.13),rgba(255,216,61,.09));border:1px solid rgba(255,255,255,.14);margin:0 0 10px}.pav{position:relative;flex:none;width:84px;height:84px;border-radius:50%;padding:0;border:3px solid #ffd83d;box-shadow:0 0 0 3px rgba(255,216,61,.22),0 6px 16px rgba(0,0,0,.45);overflow:hidden;background:#0a1030}.pav canvas,.pav img{width:100%;height:100%;object-fit:cover;display:block}.pav .cam{position:absolute;right:0;bottom:0;left:0;background:rgba(0,0,0,.55);font-size:.62rem;font-weight:700;padding:2px 0;color:#fff}.pinfo{flex:1;min-width:0;text-align:left}.pnom{font:800 1.3rem system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.prango{color:#ffd83d;font-weight:800;font-size:.82rem;letter-spacing:.5px}.pest{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:.8rem;margin:5px 0 8px;color:#d6e0ff}.pbtns{display:flex;gap:6px;flex-wrap:wrap}
+#salirM{position:fixed;inset:0;z-index:10;background:rgba(4,8,24,.82);display:flex;align-items:center;justify-content:center;padding:12px}#salirM[hidden]{display:none}#salirM .hoja{background:linear-gradient(180deg,#141d3e,#0c1330);color:#e8eeff;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px 20px;text-align:center;max-width:380px}#salirM h2{margin:0 0 4px;font-size:1.15rem}#salirM p{margin:0 0 14px;opacity:.9}#salirM button{border-radius:12px;padding:11px 20px;margin:4px;font-weight:800;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#e8eeff}#salirM #salirNo{background:linear-gradient(180deg,#5ff5e0,#27c9b4);color:#06281f;border:0}#salirM #salirSi{border-color:#ff7a8a;color:#ffb3bd}
 #menuPausa[hidden]{display:none}#menuPausa .hoja{margin:auto;text-align:center}
 #abrir,#pausar{background:rgba(8,12,35,.7);border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:12px}
 #modal{background:rgba(4,8,24,.9)}
@@ -128,6 +129,7 @@ textarea.codigo{grid-column:1/-1;width:100%;border-radius:12px;border:1px solid 
 <div id="revivir" hidden><div class="hoja"><h2>¡Te quedaste sin vidas!</h2><p id="revTxt">Mirá un video corto y recuperá 5 vidas para seguir desde donde estabas.</p><div><button id="revSi">▶ Ver video · +5 vidas</button><button id="revNo">No, gracias</button></div></div></div>
 <div id="nombreM" hidden><div class="hoja"><h2>¡Bienvenido, ninja!</h2><p>¿Cómo te llamás?</p><div class="fila"><input id="nombreIn" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Tu nombre"><button id="nombreOk">Empezar</button></div></div></div>
 <div id="avatarM" hidden><div class="hoja"><h2>Elegí tu avatar</h2><div id="avGrid"></div><div class="fila"><button id="avFoto">📷 Subir foto</button><button id="avQuitar">Quitar foto</button><button id="avOk" class="pri">Listo</button></div></div></div><input type="file" id="fotoIn" accept="image/*" hidden>
+<div id="salirM" hidden><div class="hoja"><h2>Salir del juego</h2><p>¿Estás seguro de que querés salir?</p><div><button id="salirNo">Seguir jugando</button><button id="salirSi">Salir</button></div></div></div>
 <div id="menuPausa" hidden><div class="hoja">
 <h2>Juego en pausa</h2>
 <div class="fila" style="justify-content:center"><button id="reanudar">▶ Reanudar</button><button id="pTienda">🛒 Tienda</button><button id="pZonas">🗺️ Elegir zona</button></div>
@@ -206,6 +208,10 @@ CORALÓN|CORALON|CORALÃO
 LEVIATÁN|LEVIATHAN|LEVIATÃ
 ALMIRANTE|ADMIRAL|
 Juego en pausa|Game paused|Jogo pausado
+Salir del juego|Exit game|Sair do jogo
+¿Estás seguro de que querés salir?|Are you sure you want to exit?|Tem certeza de que quer sair?
+Seguir jugando|Keep playing|Continuar jogando
+Salir|Exit|Sair
 Mascotas|Pets|Mascotes
 Mejorar mascota|Upgrade pet|Melhorar mascote
 Halcón|Hawk|Falcão
@@ -1229,8 +1235,21 @@ function revivir(){const A=admob(),b=document.getElementById('revSi');if(!A)retu
  Promise.resolve().then(()=>A.addListener('onRewardedVideoAdReward',dar)).then(()=>A.prepareRewardVideoAd({adId:AD_ID,isTesting:AD_TEST})).then(()=>A.showRewardVideoAd()).then(()=>{b.disabled=false}).catch(()=>{b.disabled=false;document.getElementById('revTxt').textContent=tr('Ahora no hay video disponible. Probá de nuevo en un momento.')})}
 document.getElementById('revSi').onclick=e=>{e.target.blur();revivir()};
 document.getElementById('revNo').onclick=e=>{e.target.blur();revEl.hidden=true;revUsado=false;revSave=null};
+const salirM=document.getElementById('salirM');
+function atras(){
+ if(!salirM.hidden){salirM.hidden=true;return}
+ if(!avM.hidden){avM.hidden=true;perfRefresh();return}
+ if(!nomEl.hidden){if(nomDesde==='cfg')nomEl.hidden=true;return}
+ if(!revEl.hidden){document.getElementById('revNo').click();return}
+ if(!document.getElementById('cfg').hidden){abrirCfg(false);return}
+ if(!document.getElementById('modal').hidden){abrir(false);return}
+ if(estado==='juego'&&!pausa)pausar();
+ salirM.hidden=false}
+document.getElementById('salirNo').onclick=()=>{salirM.hidden=true};
+document.getElementById('salirSi').onclick=()=>{try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.exitApp)A.exitApp();else window.close()}catch(e){}};
+try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A&&A.addListener)A.addListener('backButton',atras)}catch(e){}
 function saltar(){
- if(pausa||cuenta>0||!revEl.hidden||!nomEl.hidden)return;
+ if(pausa||cuenta>0||!revEl.hidden||!nomEl.hidden||!salirM.hidden)return;
  if(estado==='menu'){elegir(zonaSel);return}
  if(estado==='intro'){if(introT<3.2){introT=3.2;return}if(!nombre){pedirNombre('intro');return}estado='menu';zonaSel=0;tono(520,.1);return}
  if(estado!=='juego'){if(performance.now()-finEn<500)return;if(reto){retoSalir();return}if(perdiste)revUsado=false;revSave=null;reset();estado='juego';return}
