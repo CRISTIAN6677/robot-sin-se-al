@@ -401,13 +401,13 @@ function trDom(root){
  while(nd=w.nextNode()){if(nd.__es===undefined)nd.__es=nd.nodeValue;const t=tr(nd.__es);if(nd.nodeValue!==t)nd.nodeValue=t}
  root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(el=>{for(const a of ['placeholder','aria-label','title'])if(el.hasAttribute(a)){const k='__es_'+a;if(el[k]===undefined)el[k]=el.getAttribute(a);el.setAttribute(a,tr(el[k]))}})}
 function setLang(k){lang=k;guardar('sinsenal-lang',k);document.documentElement.lang=k;document.title=tr('Robot sin señal');trDom(document.body);tienda();if(!document.getElementById('cfg').hidden)cfgRender()}
-let fxA=3,probando=false,acum=0,cuadros=0,modoCal='auto',niv=2,subeOk=0,fallos=0,bloqSube=false,FX=2;
-const CAPS=[520,700,900,1150,1700];
+let fxA=3,probando=false,acum=0,cuadros=0,modoCal='auto',niv=4,subeOk=0,fallos=0,bloqSube=false,FX=2;
+const TIERS=[[760,0],[900,0],[1050,1],[1250,2],[1250,3],[1600,3]];
 try{if(localStorage.getItem('sinsenal-cal-v')!=='4'){localStorage.setItem('sinsenal-cal-v','4');localStorage.setItem('sinsenal-cal','auto')}modoCal=localStorage.getItem('sinsenal-cal')||'auto'}catch(e){}
 let modoSalto='ninja';
 try{if(localStorage.getItem('sinsenal-salto-v')!=='2'){localStorage.setItem('sinsenal-salto-v','2');localStorage.setItem('sinsenal-salto','ninja')}modoSalto=localStorage.getItem('sinsenal-salto')||'ninja'}catch(e){}
 let esp=0,mantener=false,pedirPausa=false,VW=600,VH=300,CX=0,VT=0,RX=600,SL=0,SR=0,cssW=640,cssH=320,vert=false;
-function efx(){FX=modoCal==='ahorro'?0:modoCal==='auto'?niv:modoCal==='alta'?fxA:4}
+function efx(){FX=modoCal==='ahorro'?0:modoCal==='auto'?TIERS[niv][1]:modoCal==='alta'?fxA:4}
 function resize(){
  const iw=Math.max(1,window.innerWidth||document.documentElement.clientWidth),ih=Math.max(1,window.innerHeight||document.documentElement.clientHeight);
  const a0=iw/ih,a=Math.max(1.78,Math.min(2.4,a0));
@@ -418,9 +418,9 @@ function resize(){
  SL=pl*VW/cssW;SR=pr*VW/cssW;
  c.style.width=cssW+'px';c.style.height=cssH+'px';
  const dpr=Math.min(window.devicePixelRatio||1,3),nat=cssW*dpr;
- let w=modoCal==='4k'?3840:modoCal==='alta'?Math.min(nat,1600):modoCal==='ahorro'?Math.min(nat,CAPS[0]):Math.min(nat,CAPS[niv]);
+ let w=modoCal==='4k'?3840:modoCal==='alta'?Math.min(nat,1600):modoCal==='ahorro'?Math.min(nat,TIERS[0][0]):Math.min(nat,TIERS[niv][0]);
  w=Math.round(Math.max(300,Math.min(3840,w)));const h=Math.round(w*cssH/cssW);
- if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high'}
  efx();
  const v=ih>iw*1.05;if(v!==vert){vert=v;document.body.classList.toggle('vert',v);if(v)pedirPausa=true}}
 resize();addEventListener('resize',resize);addEventListener('orientationchange',()=>{setTimeout(resize,150);setTimeout(resize,500)});
@@ -656,7 +656,7 @@ function ajustesSonido(seccion){
 function ajustesCalidad(seccion){
  const g=seccion('Calidad gráfica');
  for(const [k,ico,nombre,desc] of [['auto','⚖️','Automática','Adapta la nitidez a tu celular'],['ahorro','🔋','Ahorro','Máxima fluidez, menos detalle'],['alta','✨','Alta','Resolución nativa de tu pantalla'],['4k','💎','4K','Máxima: 3840 px (puede ir lento)']])
-  carta(g,ico,nombre,desc,modoCal===k?'En uso':'Usar',modoCal===k,false,()=>{modoCal=k;guardar('sinsenal-cal',k);niv=2;fxA=3;fallos=0;bloqSube=false;resize();tienda()})}
+  carta(g,ico,nombre,desc,modoCal===k?'En uso':'Usar',modoCal===k,false,()=>{modoCal=k;guardar('sinsenal-cal',k);niv=4;fxA=3;fallos=0;bloqSube=false;resize();tienda()})}
 const JICO=['🗿','👹','🐉','⚔️','🌺','🐙','🌊','👻'];
 const LOGROS=[
  {id:'salto',ico:'🦘',n:'Primer salto',d:'Saltá por primera vez',f:()=>est.saltos>=1},
@@ -1588,7 +1588,7 @@ function bucle(ahora){
   if(modoCal==='alta'&&m>21&&fxA>1){fxA--;efx()}
   if(modoCal==='auto'){
    if(m>22&&niv>0){niv--;subeOk=0;if(probando){fallos++;if(fallos>=2)bloqSube=true;probando=false}resize()}
-   else if(m<=17.6&&niv<4&&!bloqSube){probando=false;if(++subeOk>=6){subeOk=0;niv++;probando=true;resize()}}
+   else if(m<=17.6&&niv<5&&!bloqSube){probando=false;if(++subeOk>=6){subeOk=0;niv++;probando=true;resize()}}
    else if(m<=18.5)probando=false;
    else subeOk=0}}}
  const k=activos.lento&&estado==='juego'?.75:1;
