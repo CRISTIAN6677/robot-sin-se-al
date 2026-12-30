@@ -269,7 +269,7 @@ Coraza inicial|Starting armor|Armadura inicial
 Empezás con escudo|Start with a shield|Começa com escudo
 Bolsillos|Pockets|Bolsos
 +1 moneda extra por moneda|+1 extra coin per coin|+1 moeda extra por moeda
-Azul clásico|Classic blue|Azul clássico
+Negro ninja|Ninja black|Preto ninja
 Rojo fuego|Fire red|Vermelho fogo
 Verde neón|Neon green|Verde neon
 Rosa|Pink|
@@ -437,9 +437,9 @@ const HAB={
  iman:['🧲','Imán natural','Atrae monedas cercanas, siempre',[200,400,700]],
  coraza:['🛡️','Coraza inicial','Empezás con escudo',[500,1000]],
  bolsillos:['👝','Bolsillos','+1 moneda extra por moneda',[300,600,1000]]};
-const COLORES={azul:['🔵','Azul clásico',0],rojo:['🔴','Rojo fuego',80],verde:['🟢','Verde neón',80],rosa:['🌸','Rosa',80],carbon:['⚫','Carbón',120],dorado:['🟡','Dorado',250],arcoiris:['🌈','Arcoíris vivo',400]};
+const COLORES={azul:['⚫','Negro ninja',0],rojo:['🔴','Rojo fuego',80],verde:['🟢','Verde neón',80],rosa:['🌸','Rosa',80],carbon:['⚫','Carbón',120],dorado:['🟡','Dorado',250],arcoiris:['🌈','Arcoíris vivo',400]};
 const PIELES={
- azul:{c1:'#7aa5ff',c2:'#2b50b8',h1:'#ffffff',h2:'#9fb1e0',luz:'#5ff5e0'},
+ azul:{c1:'#343842',c2:'#101218',h1:'#8a919f',h2:'#4a505c',luz:'#0a0b0e'},
  rojo:{c1:'#ff7a6e',c2:'#b52a22',h1:'#fff4f2',h2:'#e0a5a0',luz:'#ffd24d'},
  verde:{c1:'#7dffa0',c2:'#1f9a4a',h1:'#f2fff5',h2:'#a5e0b4',luz:'#b6ff3d'},
  rosa:{c1:'#ff9bd0',c2:'#c2358a',h1:'#fff2fa',h2:'#e0a5c8',luz:'#7be8ff'},
@@ -510,7 +510,7 @@ function robotRobot(){
  accFrente(E,cx,cy);
  pierna2(88,cadera,fase,aire,P,bajo);
  brazo(92,ty+5,fase,aire,P,bajo,false)}
-const TINTA='#0b0d1a',PIEL='#f1c9a0',VENDA='#d8d0bd';
+const TINTA='#0b0d1a',PIEL='#f1c9a0',VENDA='#15171d';
 function rr(a,b,w,h,r,fill,sw){x.beginPath();x.roundRect(a,b,w,h,r);x.fillStyle=fill;x.fill();x.strokeStyle=TINTA;x.lineWidth=sw||1.6;x.stroke()}
 function tela(x0,y0,largo,ancho,fase,col,k){
  const arr=[],aba=[];
