@@ -25,7 +25,7 @@ jobs:
       - name: Crear proyecto Android
         run: |
           npx cap add android
-          npx @capacitor/assets generate --android --iconBackgroundColor '#0b1330' --splashBackgroundColor '#0b1330'
+          npx @capacitor/assets generate --android --iconBackgroundColor '#050816' --splashBackgroundColor '#0b1330'
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
           cat > android/app/src/main/java/com/fixphone/robotsinsenal/MainActivity.java <<'JAVA'
           package com.fixphone.robotsinsenal;
