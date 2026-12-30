@@ -1209,9 +1209,9 @@ function abrirCofre(tier){const T=COFRES[tier],r=Math.random();est.cofres=(est.c
  if(r<T.pa&&libres.length){const k=libres[Math.floor(Math.random()*libres.length)];inv.acc=inv.acc||{};inv.acc[k]=1;msg=tr('¡Equipo nuevo!')+' '+ACC[k][0]+' '+tr(ACC[k][1])}
  else if(r<T.pa+T.pe){activos.cargas=(activos.cargas||0)+1;msg='🛡️ '+tr('Escudo +1')}
  else{const c=Math.round(T.c[0]+Math.random()*(T.c[1]-T.c[0]));total+=c;msg='🪙 +'+c}
- cofreMsg={t:2.8,tit:tr(T.n),txt:msg,col:T.col};guardarTodo();guardarProg();tono(660,.1,'sine');setTimeout(()=>tono(880,.1,'sine'),90);setTimeout(()=>tono(1320,.25,'sine'),180);vib([30,30,60]);chispas(82,PISO-y-40,T.col,16);chispas(82,PISO-y-40,'#fff',8)}
-function cofreDib(){if(!cofreMsg)return;const m=cofreMsg,a=Math.min(1,m.t*2,(2.8-m.t)*6+.2);x.save();x.globalAlpha=Math.max(0,a);x.textAlign='center';const y0=VT+86;caja(150,y0,300,62,14,'rgba(8,12,35,.8)');x.strokeStyle=m.col;x.lineWidth=2;x.beginPath();x.roundRect(150,y0,300,62,14);x.stroke();
- x.fillStyle=m.col;x.font='800 14px system-ui';x.fillText('🎁 '+m.tit,300,y0+22);x.fillStyle='#fff';x.font='800 19px system-ui';x.fillText(m.txt,300,y0+49);x.restore()}
+ cofreMsg={t:2.4,tit:tr(T.n),txt:msg,col:T.col};guardarTodo();guardarProg();tono(660,.1,'sine');setTimeout(()=>tono(880,.1,'sine'),90);setTimeout(()=>tono(1320,.25,'sine'),180);vib([30,30,60]);chispas(82,PISO-y-40,T.col,16);chispas(82,PISO-y-40,'#fff',8)}
+function toast(tx,col,al){x.save();x.globalAlpha=Math.max(0,Math.min(1,al));x.font='700 12.5px system-ui';x.textAlign='center';const w=x.measureText(tx).width+26,yy=VT+54+(reto?24:0);caja(300-w/2,yy,w,22,11,'rgba(8,12,35,.72)');if(col){x.strokeStyle=col;x.lineWidth=1.2;x.beginPath();x.roundRect(300-w/2,yy,w,22,11);x.stroke()}x.fillStyle='#fff';x.fillText(tx,300,yy+15);x.restore()}
+function cofreDib(){if(!cofreMsg)return;const m=cofreMsg;toast('🎁 '+m.tit+' · '+m.txt,m.col,Math.min(1,m.t*2.5,(2.4-m.t)*8+.2))}
 function dibCofre(cx,cy,tier){x.save();x.translate(cx,cy);x.scale(1.3,1.3);x.translate(-cx,-cy);dibCofre0(cx,cy,tier);x.restore()}
 function dibCofre0(cx,cy,tier){const C={bronce:['#8a4f22','#c98a4e','#e6b34a'],plata:['#6f7c92','#cfd8e6','#ffffff'],oro:['#b9810f','#ffd24d','#fff6c0']}[tier];
  const g=x.createRadialGradient(cx,cy,2,cx,cy,36);g.addColorStop(0,'rgba(255,236,150,.6)');g.addColorStop(1,'rgba(255,236,150,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,36,0,7);x.fill();
@@ -1669,11 +1669,11 @@ function dibujar(){
  x.textAlign='center';
  if(estado==='juego'&&aviso>0){x.font='700 26px system-ui';x.fillText(n===100?'¡Mar desbloqueado!':(n+1)%25===0?'¡JEFE: '+JEFES[(n+1)/25-1].n+'!':'¡Nivel '+(n+1)+': '+NIVELES[n].nombre+'!',300,91)}
  cofreDib();
- if(comboPop>0&&estado==='juego'){x.globalAlpha=Math.min(1,comboPop*2);txt('¡COMBO x'+mult()+'!',300,VT+68,'center','900 '+Math.round(22+comboPop*12)+'px system-ui','#ffb04a');x.globalAlpha=1}
+ if(comboPop>0&&estado==='juego'){x.globalAlpha=Math.min(1,comboPop*2);txt('¡COMBO x'+mult()+'!',300,VT+102,'center','800 '+Math.round(14+comboPop*5)+'px system-ui','#ffb04a');x.globalAlpha=1}
  if(jefeMsg){x.globalAlpha=Math.min(1,jefeMsg.t);caja(110,106,380,34,10,'rgba(8,12,35,.7)');x.fillStyle='#ffd83d';x.font='700 18px system-ui';x.textAlign='center';x.fillText(jefeMsg.txt,300,129);x.globalAlpha=1}
  if(cuenta>0&&estado==='juego')txt(String(Math.ceil(cuenta)),300,178,'center','800 80px system-ui','#fff');
  if(estado==='juego'&&cuenta<=0&&tuto<2){const tc=(navigator.maxTouchPoints||0)>0;txt(tuto===0?(tc?'Tocá la DERECHA para saltar':'ESPACIO para saltar'):(tc?'Mantené la IZQUIERDA para agacharte':'Flecha ABAJO para agacharte'),300,212,'center','800 17px system-ui','#5ff5e0')}
- if(logroMsg&&!cofreMsg){x.globalAlpha=Math.min(1,logroMsg.t);caja(130,150,340,30,10,'rgba(8,12,35,.7)');x.fillStyle='#fff';x.font='700 15px system-ui';x.textAlign='center';x.fillText(logroMsg.txt,300,170);x.globalAlpha=1}
+ if(logroMsg&&!cofreMsg)toast(logroMsg.txt,'',logroMsg.t*2.5)
  if(estado!=='juego'&&reto&&estado==='fin')retoFinDib();else if(estado!=='juego'){
   x.font='700 28px system-ui';x.fillText(gano?'¡Ganaste los 200 niveles!':estado==='fin'?(perdiste?'Perdiste las 5 vidas':'Chocaste'):'¿Listo?',300,105);
   x.font='18px system-ui';x.fillText(perdiste?'Volvés al nivel '+(base+1)+(base?'':' con 0 puntos'):estado==='fin'?'Te quedan '+vidas+(vidas===1?' vida · saltá':' vidas · saltá'):'Saltá para jugar desde el nivel '+(base+1),300,135);
