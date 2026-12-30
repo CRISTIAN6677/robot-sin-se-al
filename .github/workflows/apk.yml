@@ -30,6 +30,7 @@ jobs:
           cat > android/app/src/main/java/com/fixphone/robotsinsenal/MainActivity.java <<'JAVA'
           package com.fixphone.robotsinsenal;
 
+          import android.media.AudioManager;
           import android.os.Build;
           import android.os.Bundle;
           import android.view.WindowManager;
@@ -42,6 +43,7 @@ jobs:
             @Override
             public void onCreate(Bundle savedInstanceState) {
               super.onCreate(savedInstanceState);
+              setVolumeControlStream(AudioManager.STREAM_MUSIC);
               if (Build.VERSION.SDK_INT >= 28) {
                 getWindow().getAttributes().layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
               }

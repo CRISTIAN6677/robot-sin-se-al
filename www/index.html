@@ -669,10 +669,7 @@ function notaMus(){
  rampa('triangle',f,f*1.001,.2,.035);
  if(p%4===0)rampa('sine',base/2,base/2.002,.5,.07)}
 function ajustesExtra(seccion){
- let g=seccion('Volumen');
- for(const [v,ico,nom] of [[1,'🔊','Alto'],[.6,'🔉','Medio'],[.3,'🔈','Bajo'],[0,'🔇','Silencio']])
-  carta(g,ico,nom,'Volumen general',ajus.vol===v?'En uso':'Usar',ajus.vol===v,false,()=>{ajus.vol=v;guardarProg();tono(660,.12,'sine');tienda()});
- g=seccion('Música y vibración');
+ let g=seccion('Música y vibración');
  carta(g,'🎵','Música','Melodía de fondo',ajus.musica?'En uso':'Apagada',ajus.musica,false,()=>{ajus.musica=!ajus.musica;guardarProg();tienda()});
  carta(g,'📳','Vibración','Al chocar y juntar monedas',ajus.vib?'En uso':'Apagada',ajus.vib,false,()=>{ajus.vib=!ajus.vib;guardarProg();vib(40);tienda()});
  g=seccion('Dificultad');
@@ -759,7 +756,7 @@ function verIntro(){abrirCfg(false);monedas=[];polvo=[];obs=[];cuenta=0;estado='
 function verTuto(){abrirCfg(false);tuto=0;saltosT=est.saltos;guardar('sinsenal-tuto','0')}
 const leer=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 let est=Object.assign({saltos:0,monedas:0,choques:0,partidas:0,jefes:0,dist:0,maxN:0,vistos:[],vencidos:[],gano:false},leer('sinsenal-est',{}));
-let tops=leer('sinsenal-top',[]),ajus=Object.assign({vol:.6,musica:true,vib:true,dif:'normal'},leer('sinsenal-ajus',{}));
+let tops=leer('sinsenal-top',[]),ajus=Object.assign({vol:1,musica:true,vib:true,dif:'normal'},leer('sinsenal-ajus',{}));ajus.vol=1;
 let rachaD=leer('sinsenal-racha',{ultima:'',dias:0}),misD=leer('sinsenal-mis',{fecha:'',prog:{},cob:[]}),logrosOk=leer('sinsenal-logros',[]);
 let racha=0,logroMsg=null,cl=0,tuto=0,tutoT=0,musT=null,musP=0;
 try{tuto=(localStorage.getItem('sinsenal-tuto')==='1'||total>0||base>0)?2:0}catch(e){tuto=2}
