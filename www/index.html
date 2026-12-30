@@ -406,7 +406,7 @@ const TIERS=[[760,0],[900,0],[1050,1],[1250,2],[1250,3],[1600,3]];
 try{if(localStorage.getItem('sinsenal-cal-v')!=='4'){localStorage.setItem('sinsenal-cal-v','4');localStorage.setItem('sinsenal-cal','auto')}modoCal=localStorage.getItem('sinsenal-cal')||'auto'}catch(e){}
 let modoSalto='ninja';
 try{if(localStorage.getItem('sinsenal-salto-v')!=='2'){localStorage.setItem('sinsenal-salto-v','2');localStorage.setItem('sinsenal-salto','ninja')}modoSalto=localStorage.getItem('sinsenal-salto')||'ninja'}catch(e){}
-let fz=0,esp=0,mantener=false,pedirPausa=false,VW=600,VH=300,CX=0,VT=0,RX=600,SL=0,SR=0,cssW=640,cssH=320,vert=false;
+let scV=0,fz=0,esp=0,mantener=false,pedirPausa=false,VW=600,VH=300,CX=0,VT=0,RX=600,SL=0,SR=0,cssW=640,cssH=320,vert=false;
 function efx(){FX=modoCal==='ahorro'?0:modoCal==='auto'?TIERS[niv][1]:modoCal==='alta'?fxA:4}
 function resize(){
  const iw=Math.max(1,window.innerWidth||document.documentElement.clientWidth),ih=Math.max(1,window.innerHeight||document.documentElement.clientHeight);
@@ -596,6 +596,8 @@ function robot(){
  const escala=Math.max(.3,1-y/160),P=pielDe(),E=inv.equip||{};
  x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(82,PISO+3,24*escala,4.5*escala,0,0,7);x.fill();
  if(aire){bolita(P);return}
+ const caido=estado==='fin'&&!gano&&!aire;
+ if(caido){const q=Math.max(0,Math.min(1,((performance.now()-finEn)/1000-.09)/.45)),kp=1-Math.pow(1-q,3);x.save();x.translate(82-24*kp,PISO-33+22*kp);x.rotate(-1.5*kp);x.translate(-82,-(PISO-33))}
  x.save();if(aire){const cyR=top+30;x.translate(82,cyR);x.rotate(anguloGiro());x.translate(-82,-cyR)}
  const cadera=top+(bajo?24:40),ty=top+(bajo?18:22),th=bajo?14:20,hx=(bajo?72:66)+17,cy=bajo?top+2:top;
  tela(hx-8,cy+22,32+(aire?12:0),6,t*14,P.luz,.7);
@@ -620,7 +622,7 @@ function robot(){
  rr(hx-12.5,cy+3.5,25,5,2,P.luz,1.5);rr(hx+1,cy+4,8,4,1.2,'#c9d1db',1.1);
  accFrente(E,hx-17,cy);
  piernaN(88,cadera,fase,aire,P,bajo);
- brazoN(92,ty+5,fase,aire,P,bajo,false);x.restore()}
+ brazoN(92,ty+5,fase,aire,P,bajo,false);x.restore();if(caido)x.restore()}
 function accAtras(E,top,bajo,aire,fase){
  const by=top+(bajo?16:26);
  if(E.espalda==='capa'){const l=26+Math.sin(fase)*3+(aire?8:0);
@@ -1592,7 +1594,7 @@ function bucle(ahora){
    else if(m<=18.5)probando=false;
    else subeOk=0}}}
  const k=activos.lento&&estado==='juego'?.75:1;
- if(!pausa){sc+=vel*dt;if(estado==='juego')fz+=dt*Math.min(vel/22,21);esp=Math.max(0,Math.min(1,esp+(y>0&&estado==='juego'?dt/.12:-dt/.18)));if(estado==='intro'){introT+=dt;t+=dt;vel=140}
+ if(!pausa){if(estado==='fin'){scV*=Math.exp(-dt*9);if(y>0){vy-=1900*dt;y+=vy*dt;if(y<=0){y=0;vy=0}}}else scV=vel;sc+=scV*dt;if(estado==='juego')fz+=dt*Math.min(vel/22,21);esp=Math.max(0,Math.min(1,esp+(y>0&&estado==='juego'?dt/.12:-dt/.18)));if(estado==='intro'){introT+=dt;t+=dt;vel=140}
  if(estado==='menu'){t+=dt;vel=100;sacMenu-=dt}
  if(y===0)usado=false;if(mantener&&estado==='juego'&&y===0&&cuenta<=0)saltar();if(cuenta>0&&estado==='juego')cuenta-=dt;else{if(estado==='juego')paso(dt*k);extras(dt*k)}}
  {const e=c.width/VW;x.setTransform(e,0,0,e,-CX*e,-VT*e)}x.save();if(sacude>0)x.translate(Math.random()*10-5,Math.random()*10-5);
