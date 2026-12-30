@@ -94,6 +94,19 @@ textarea.codigo{grid-column:1/-1;width:100%;border-radius:12px;border:1px solid 
 #ajustes{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:calc(env(safe-area-inset-right,0px) + 60px);width:44px;height:44px;padding:0;font-size:20px;background:rgba(8,12,35,.55);border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:12px}
 #cfg{position:fixed;inset:0;z-index:6;overflow:auto;background:rgba(4,8,24,.9);padding:calc(16px + env(safe-area-inset-top,0px)) 12px calc(16px + env(safe-area-inset-bottom,0px));display:flex}
 #cfg[hidden]{display:none}#cfg .hoja{margin:auto}
+/* tienda compacta */
+#lista .cuad,#cfgLista .cuad{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px;margin:6px 0 10px}
+#lista .cuad button,#cfgLista .cuad button{gap:3px;padding:8px 6px 7px;border-radius:12px}
+#lista .ic,#cfgLista .ic{width:34px;height:34px;font-size:1.2rem}
+#lista b,#cfgLista b{font-size:.8rem;line-height:1.15}
+#lista small,#cfgLista small{font-size:.66rem;line-height:1.2;min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#lista em,#cfgLista em{font-size:.68rem;padding:2px 8px}
+#lista h3{margin:10px 0 0;font-size:.95rem}
+.hoja.tienda{max-width:680px;border-radius:16px}
+.cab{padding:7px 12px}.tit h2{font-size:1rem!important}.saldo{padding:3px 9px;font-size:.85rem}.mon{width:14px;height:14px}
+.acc button{padding:4px 9px;font-size:.78rem}
+#tabs{gap:3px;padding:6px 8px 0}.tab{padding:5px 9px;font-size:.78rem;gap:4px}
+#lista{padding:9px}
 </style>
 </head>
 <body>
