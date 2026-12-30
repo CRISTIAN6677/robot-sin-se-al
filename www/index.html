@@ -135,7 +135,7 @@ textarea.codigo{grid-column:1/-1;width:100%;border-radius:12px;border:1px solid 
 <p class="nota">Los poderes duran una partida y se activan al empezar la siguiente.</p>
 </div></div>
 <script>
-const c=document.getElementById('c'),x=c.getContext('2d',{alpha:false,desynchronized:true});if(!x.roundRect)x.constructor.prototype.roundRect=function(a,b,w,h,r){r=Array.isArray(r)?r[0]:(r||0);r=Math.min(r,w/2,h/2);this.moveTo(a+r,b);this.arcTo(a+w,b,a+w,b+h,r);this.arcTo(a+w,b+h,a,b+h,r);this.arcTo(a,b+h,a,b,r);this.arcTo(a,b,a+w,b,r);this.closePath()};
+const c=document.getElementById('c'),x=c.getContext('2d');if(!x.roundRect)x.constructor.prototype.roundRect=function(a,b,w,h,r){r=Array.isArray(r)?r[0]:(r||0);r=Math.min(r,w/2,h/2);this.moveTo(a+r,b);this.arcTo(a+w,b,a+w,b+h,r);this.arcTo(a+w,b+h,a,b+h,r);this.arcTo(a,b+h,a,b,r);this.arcTo(a,b,a+w,b,r);this.closePath()};
 const DICT_RAW=`SIN SEÑAL|NO SIGNAL|SEM SINAL
 ROBOT||ROBÔ
 Se quedó sin internet...|It lost its internet...|Ficou sem internet...
@@ -415,12 +415,12 @@ function resize(){
  VW=a<2?300*a:600;VH=a>2?600/a:300;CX=(600-VW)/2;VT=300-VH;RX=600-CX;
  const sp=document.getElementById('sonda'),cs=sp?getComputedStyle(sp):null,pad=k=>cs?(parseFloat(cs[k])||0):0;
  const bar=(iw-cssW)/2,pl=Math.max(0,pad('paddingLeft')-bar),pr=Math.max(0,pad('paddingRight')-bar);
- SL=pl*VW/cssW;SR=pr*VW/cssW;
+ SL=Math.max(pl,22)*VW/cssW;SR=Math.max(pr,22)*VW/cssW;
  c.style.width=cssW+'px';c.style.height=cssH+'px';
  const dpr=Math.min(window.devicePixelRatio||1,3),nat=cssW*dpr;
  let w=modoCal==='4k'?3840:modoCal==='alta'?Math.min(nat,1600):modoCal==='ahorro'?Math.min(nat,TIERS[0][0]):Math.min(nat,TIERS[niv][0]);
  w=Math.round(Math.max(300,Math.min(3840,w)));const h=Math.round(w*cssH/cssW);
- if(c.width!==w||c.height!==h){c.width=w;c.height=h;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high'}
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h}
  efx();
  const v=ih>iw*1.05;if(v!==vert){vert=v;document.body.classList.toggle('vert',v);if(v)pedirPausa=true}}
 resize();addEventListener('resize',resize);addEventListener('orientationchange',()=>{setTimeout(resize,150);setTimeout(resize,500)});
@@ -1049,7 +1049,7 @@ const BK={},E=2;let sc=0,ultN=-1;
 function hs(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function sem(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function capa(id,w,h,fn){let k=BK[id];if(k)return k;k=document.createElement('canvas');k.width=Math.round(w*E);k.height=Math.round(h*E);const g=k.getContext('2d');g.scale(E,E);fn(g,sem(hs(id)),w,h);return BK[id]=k}
-function franja(k,off,y){const w=k.width/E,hh=k.height/E;let px=-vuelta(off,w);for(;px<600;px+=w)x.drawImage(k,px,y,w,hh)}
+function franja(k,off,y){const w=k.width/E,hh=k.height/E;let px=-vuelta(off,w);for(;px<600;px+=w)x.drawImage(k,px,y,w+.8,hh)}
 function ondas(r,ks){const H=ks.map((k,i)=>({k,a:1/Math.pow(i+1,.85),p:r()*6.283})),s=H.reduce((a,h)=>a+h.a,0);return u=>H.reduce((a,h)=>a+h.a*Math.sin(6.283*h.k*u/1200+h.p),0)/s}
 const PT=[
 {cielo:[[0,'#356fb3'],[.45,'#6fa3d4'],[.8,'#bcd6e8'],[1,'#efe4c8']],lej:['#93abc8','#5c7596','#c9dcec'],med:['#5a8049','#2e5233','#b9cfc4'],gr:['#6f8c45','#7a6845','#45371f'],arb:['#243f21','#3a6430','#6a9a48'],hier:['#5b7a38','#7b9a4a','#4a6630'],nub:'255,255,255'},
@@ -1082,7 +1082,7 @@ function lejos(m){return capa('T'+m+':lej',1200,150,(g,r)=>{
   if(s>0){g.fillStyle='rgba(8,16,36,'+Math.min(.30,s*.06)+')';g.fillRect(u,y0,1,Math.min(60,s*12+20))}
   else{g.fillStyle='rgba(255,246,222,'+Math.min(.20,-s*.05)+')';g.fillRect(u,y0,1,Math.min(36,-s*7+8))}
   if((m===4&&y0<100)||(m<2&&y0<62)){g.fillStyle='rgba(247,250,255,.9)';g.fillRect(u,y0,1,m===4?(100-y0)*.45+3+Math.sin(u*.9)*2:(62-y0)*.45+Math.sin(u*.7)*1.5)}}
- g.globalCompositeOperation='source-atop';for(let i=0;i<120;i++){const y1=20+r()*130,u=r()*1200,w=30+r()*120;g.strokeStyle=r()<.5?'rgba(0,0,0,.07)':'rgba(255,255,255,.06)';g.lineWidth=.8;g.beginPath();g.moveTo(u,y1);g.lineTo(u+w,y1+(r()-.5)*6);g.stroke()}for(let i=0;i<2500;i++){g.fillStyle=r()<.5?'rgba(0,0,0,.09)':'rgba(255,255,255,.07)';g.fillRect(r()*1200,r()*150,1,1)}g.globalCompositeOperation='source-over';
+ g.globalCompositeOperation='source-atop';for(let i=0;i<2500;i++){g.fillStyle=r()<.5?'rgba(0,0,0,.09)':'rgba(255,255,255,.07)';g.fillRect(r()*1200,r()*150,1,1)}g.globalCompositeOperation='source-over';
  for(let i=0;i<70;i++){const u=r()*1200,y0=Y(u);g.strokeStyle='rgba(5,12,30,.10)';g.lineWidth=1+r()*2;g.beginPath();g.moveTo(u,y0+4);g.lineTo(u+(r()-.5)*30,Math.min(150,y0+30+r()*60));g.stroke()}
  const h=g.createLinearGradient(0,50,0,150);h.addColorStop(0,'rgba(0,0,0,0)');h.addColorStop(1,P.lej[2]);g.globalAlpha=.8;g.fillStyle=h;g.fillRect(0,50,1200,100);g.globalAlpha=1})}
 function ciudad(){return capa('T3:ciu',1200,120,(g,r)=>{
@@ -1520,7 +1520,7 @@ function barraJefe(){
  const J=JEFES[(n+1)/25-1],pr=Math.max(0,1-(pts-n*100)/100);
  const rx=RX-SR-10,lx=300;txt(J.n.toUpperCase(),rx,VT+84,'right','800 12px system-ui');
  x.fillStyle='#3a1218';x.fillRect(lx,VT+88,rx-lx,7);x.fillStyle='#ff4d4d';x.fillRect(lx,VT+88,(rx-lx)*pr,7)}
-function txt(tx,a,b,al,f,col){x.textAlign=al;x.font=f;if(FX>=4){x.lineJoin='round';x.lineWidth=3.2;x.strokeStyle='rgba(8,12,35,.6)';x.strokeText(tx,a,b)}else{x.fillStyle='rgba(8,12,35,.65)';x.fillText(tx,a+1,b+1.2)}x.fillStyle=col||'#fff';x.fillText(tx,a,b)}
+function txt(tx,a,b,al,f,col){x.textAlign=al;x.font=f;if(FX>=4){x.lineJoin='round';x.lineWidth=3.2;x.strokeStyle='rgba(8,12,35,.6)';x.strokeText(tx,a,b)}else{x.fillStyle='rgba(8,12,35,.4)';x.fillText(tx,a+.7,b+.9)}x.fillStyle=col||'#fff';x.fillText(tx,a,b)}
 function hud(){
  const L=CX+SL+14;
  txt('NIVEL '+(n+1),L,VT+24,'left','800 17px system-ui');
