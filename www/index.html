@@ -1372,7 +1372,7 @@ function icoAcc(k){
  a.strokeStyle=AC+'aa';a.lineWidth=2.5;a.beginPath();a.roundRect(1.5,1.5,S-3,S-3,25);a.stroke();a.strokeStyle='rgba(255,255,255,.18)';a.lineWidth=1;a.beginPath();a.roundRect(5,5,S-10,S-10,22);a.stroke();
  return ICOC[k]=cv.toDataURL('image/png')}
 
-const revEl=document.getElementById('revivir'),AD_ID='ca-app-pub-3940256099942544/5224354917',AD_TEST=true;
+const revEl=document.getElementById('revivir'),AD_ID='ca-app-pub-4019827299508751/6745301196',AD_TEST=false;
 function admob(){try{return window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()&&window.Capacitor.Plugins.AdMob}catch(e){return null}}
 function ofertaRevivir(){if(!revSave||!revSave.ok||!admob())return;revT=performance.now();setTimeout(()=>{if(estado==='fin'&&perdiste&&revSave){document.getElementById('revTxt').textContent=tr('Mirá un video corto y recuperá 5 vidas para seguir desde donde estabas.');revEl.hidden=false}},900)}
 function revivir(){const A=admob(),b=document.getElementById('revSi');if(!A)return;b.disabled=true;let dado=false;
